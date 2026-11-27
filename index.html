@@ -90,6 +90,33 @@ body.fsmode{overflow:hidden}
 @media(max-width:960px){.stage{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
 @media(max-width:700px){main{padding:12px}header{padding:14px 12px}header h1{font-size:1.05rem}
 model-viewer,.viewers.cmp model-viewer{height:380px}.viewers.cmp{grid-template-columns:1fr}.btn{margin-left:0}}
+html{overflow-x:hidden}
+.stage>*,.viewers>*,.vwrap,.side,.bar>*{min-width:0;max-width:100%}
+@media(max-width:640px){
+html,body{max-width:100%;overflow-x:hidden}
+main{padding:12px 10px 40px}
+header{padding:12px 10px}
+header h1{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.bar{display:grid;grid-template-columns:1fr;gap:10px}
+.seg{display:flex;width:100%}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 6px;font-size:.9rem}
+.toggles{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 12px!important;width:100%}
+.tgl{min-height:40px;font-size:.85rem}
+.btn{min-height:40px;width:100%}
+.stage{grid-template-columns:minmax(0,1fr)}
+.viewers,.viewers.cmp{grid-template-columns:minmax(0,1fr)}
+model-viewer,.viewers.cmp model-viewer{height:65vh;min-height:380px}
+.vwrap .tag{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;left:10px;top:12px}
+.vbtns{flex-wrap:nowrap;right:8px;top:8px;gap:8px}
+.vb{min-width:40px;min-height:40px;padding:0;font-size:1.2rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.vb .vt{display:none}
+.vb.vfs{min-width:48px;min-height:48px;font-size:1.6rem;background:var(--acc);border-color:#fff6;color:#fff}
+.cols{grid-template-columns:minmax(0,1fr)}
+section.c{padding:14px 12px;min-width:0}
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:520px}
+.fstb{top:8px}
+.fshint{display:none}}
 @media print{
 body{background:#fff;color:#000;font-size:11pt}header{border-color:#999}
 .bar,.stage,.btn{display:none!important}
@@ -203,8 +230,8 @@ function renderViewers(){
   keys.forEach(key => {
     const wrap = document.createElement("div"); wrap.className = "vwrap";
     wrap.innerHTML = '<span class="tag"></span><div class="vbtns">' +
-      '<button class="vb" data-act="reset" title="Restablecer vista">↺ Restablecer vista</button>' +
-      '<button class="vb" data-act="fs" title="Pantalla completa (F)">⛶ Pantalla completa</button></div>';
+      '<button class="vb" data-act="reset" title="Restablecer vista" aria-label="Restablecer vista">↺<span class="vt"> Restablecer vista</span></button>' +
+      '<button class="vb vfs" data-act="fs" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶<span class="vt"> Pantalla completa</span></button></div>';
     fillWrap(wrap, key, keys.length > 1);
     box.appendChild(wrap);
   });
